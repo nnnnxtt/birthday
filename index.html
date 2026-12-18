@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e8">
+<title>A little surprise 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffc2da;--rose:#e0699b;--blue:#cfe6ff;--lav:#e3d6ff;--cream:#fff9f0;--ink:#5d4360;--shadow:0 12px 32px rgba(180,110,170,.2)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);min-height:100vh;line-height:1.65;overflow-x:hidden;
+ background:linear-gradient(160deg,#ffe3ef,#fff9f0 35%,#e8dfff 68%,#d9ecff);background-attachment:fixed}
+h1,h2,h3,.script{font-family:'Dancing Script',cursive;line-height:1.2}
+h1{font-size:clamp(2.6rem,11vw,4.6rem);color:var(--rose)}
+h2{font-size:clamp(2rem,8vw,2.8rem);color:var(--rose);margin-bottom:8px}
+.hidden{display:none!important}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#sky span{position:absolute;bottom:-40px;animation:float linear forwards;opacity:0}
+@keyframes float{10%{opacity:.75}90%{opacity:.5}to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.cloud{position:absolute;width:130px;height:40px;background:#fff;border-radius:40px;opacity:.6;animation:drift 70s linear infinite}
+.cloud:before{content:'';position:absolute;width:62px;height:62px;border-radius:50%;background:#fff;left:30px;top:-28px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.screen{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{background:rgba(255,255,255,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid #fff;border-radius:30px;box-shadow:var(--shadow);padding:30px 22px;text-align:center;width:100%;max-width:430px}
+.btn{font:700 1rem Quicksand,sans-serif;color:var(--ink);border:0;border-radius:50px;padding:14px 26px;cursor:pointer;background:linear-gradient(120deg,#ffc2da,#e3d6ff);box-shadow:0 0 20px rgba(255,150,200,.55);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.96)}
+.ghost{background:none;box-shadow:none;font-size:.85rem;opacity:.75;padding:10px}
+.gift{font-size:5rem;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.gift.open{animation:pop .9s forwards}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes pop{40%{transform:scale(1.35) rotate(-10deg)}to{transform:scale(1.7);opacity:0}}
+.pins{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.pins input{width:56px;height:62px;text-align:center;font:700 1.6rem Quicksand,sans-serif;color:var(--rose);border:2px solid var(--pink);border-radius:18px;background:#fff;outline:0;-webkit-text-security:disc}
+.pins input:focus{border-color:#b99cf0;box-shadow:0 0 0 4px var(--lav)}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.msg{min-height:1.7em;color:var(--rose);font-weight:700;font-size:.92rem;margin-bottom:6px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(93,67,96,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+#main{position:relative;z-index:1;max-width:680px;margin:auto;padding:70px 16px 60px}
+section{margin:0 0 26px;opacity:0;transform:translateY(30px);transition:.8s}
+section.show{opacity:1;transform:none}
+section .card{max-width:none}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.count div{background:#fff;border-radius:18px;padding:10px 2px;box-shadow:var(--shadow);font-size:.72rem}
+.count b{display:block;font-size:1.6rem;color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.flip{perspective:800px;border:0;background:none;height:140px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.flip i{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s;font-style:normal}
+.flip.on i{transform:rotateY(180deg)}
+.flip em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-style:normal;box-shadow:var(--shadow);font-size:.9rem;font-weight:500}
+.flip em:first-child{background:linear-gradient(140deg,#ffd3e5,#e3d6ff);font-size:2.4rem}
+.flip em:last-child{background:#fff;transform:rotateY(180deg)}
+.cake{font-size:5.5rem;line-height:1;margin:6px 0}
+.candles{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.candle{background:none;border:0;font-size:1.9rem;cursor:pointer;padding:4px;animation:flicker .9s ease-in-out infinite alternate}
+.candle.out{animation:none;filter:grayscale(1);opacity:.35}
+@keyframes flicker{to{transform:scale(1.15) rotate(4deg)}}
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0}
+.balloons button{font-size:3rem;background:none;border:0;cursor:pointer;animation:bob 3s ease-in-out infinite}
+.balloons button:nth-child(even){animation-delay:-1.5s}
+#letter{text-align:left;white-space:pre-line;min-height:60px;margin-top:14px}
+.fab{position:fixed;z-index:15;border:1.5px solid #fff;background:rgba(255,255,255,.88);border-radius:50px;box-shadow:var(--shadow);color:var(--ink);font:700 .82rem Quicksand,sans-serif;padding:9px 13px}
+#music{top:max(12px,env(safe-area-inset-top));right:12px;cursor:pointer}
+#badge{border-radius:20px;top:max(12px,env(safe-area-inset-top));left:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:65vw}
+#badge button{border:0;border-radius:30px;background:var(--lav);color:var(--ink);font:700 .75rem Quicksand,sans-serif;padding:6px 9px;cursor:pointer}
+.spark{position:fixed;z-index:30;pointer-events:none;animation:burst 1.2s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(200deg);opacity:0}}
+#secret{background:none;border:0;font-size:1rem;opacity:.45;cursor:pointer;padding:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#sky{display:none}}
+</style>
+</head>
+<body>
+<div id="sky"><div class="cloud" style="top:9%"></div><div class="cloud" style="top:58%;animation-delay:-35s"></div></div>
+<button id="music" class="fab hidden" aria-label="Mute or unmute music">🔊 music</button>
+<div id="badge" class="fab hidden">✨ Preview Mode <button id="dayToggle">See birthday view</button><button id="back">Back to Welcome Screen</button></div>
+
+<div id="welcome" class="screen">
+  <div class="card">
+    <div class="gift" id="gift">🎁</div>
+    <h2>pssst... this little surprise is just for you 🎀</h2>
+    <p>A tiny secret place made with love ♡</p>
+    <form id="mainForm">
+      <div class="pins" id="mainPins"></div>
+      <p class="msg" id="mainMsg" role="status"></p>
+      <button class="btn">Unlock my surprise 💗</button>
+    </form>
+    <button class="btn ghost" id="openPreview">Secret Preview ✨</button>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Secret preview">
+  <form class="card" id="preForm">
+    <h2>Secret Preview ✨</h2>
+    <p>Enter the preview PIN</p>
+    <div class="pins" id="prePins"></div>
+    <p class="msg" id="preMsg" role="status"></p>
+    <button class="btn">Peek inside 👀</button><br>
+    <button type="button" class="btn ghost" id="closeModal">Close</button>
+  </form>
+</div>
+
+<main id="main" class="hidden">
+  <section><div class="card">
+    <div style="font-size:2.6rem">🌸🎀🌸</div>
+    <h1 id="heroTitle"></h1>
+    <p id="heroText"></p>
+    <div class="count" id="count"></div>
+  </div></section>
+
+  <section><div class="card">
+    <h2>Make a wish 🎂</h2>
+    <p>Tap each candle to blow it out.</p>
+    <div class="candles" id="candles"></div>
+    <div class="cake">🎂</div>
+    <p class="msg" id="wish" role="status"></p>
+    <button class="btn ghost" id="relight">Light them again</button>
+  </div></section>
+
+  <section><div class="card">
+    <h2>Little things for you</h2>
+    <p>Tap a card to turn it over ♡</p>
+    <div class="grid" id="flips"></div>
+  </div></section>
+
+  <section><div class="card">
+    <h2>Pop a balloon 🎈</h2>
+    <p>Each one is hiding a birthday wish.</p>
+    <div class="balloons" id="balloons"></div>
+    <p class="msg" id="balloonMsg" role="status"></p>
+  </div></section>
+
+  <section><div class="card">
+    <h2>A letter for you 💌</h2>
+    <button class="btn" id="openLetter">Open the envelope</button>
+    <p id="letter" aria-live="polite"></p>
+  </div></section>
+
+  <section style="text-align:center">
+    <p class="script" style="font-size:1.8rem">made just for you ♡</p>
+    <button id="secret" aria-label="A hidden surprise">⭐</button>
+    <p class="msg" id="secretMsg" role="status"></p>
+  </section>
+</main>
+
+<script>
+/* ===== EDIT ME: everything personal is here ===== */
+const CONFIG = {
+  name: "Cecillia",
+  birthday: new Date(2026, 11, 19),   // month is 0-based: 11 = December
+  musicFile: "",                      // e.g. "song.mp3" next to this file; empty = built-in music box
+  cards: [
+    ["🌷","Your smile could make an ordinary day feel like spring."],
+    ["🧸","I hope today feels as warm as your favourite hug."],
+    ["🌙","May every quiet dream of yours find its way to you."],
+    ["🍓","You deserve cake, compliments and zero worries today."]
+  ],
+  wishes: ["A year full of soft mornings ☁️","Laughter that makes your cheeks hurt 😊","Good news when you least expect it 💌","Courage for every big dream ✨","People who treat you gently 🤍"],
+  letter: "Dear Cecillia,\n\nHappy birthday! I wanted to give you something that wasn't bought off a shelf, so I made you this little corner of the internet.\n\nI hope this year is kind to you. I hope you laugh a lot, feel proud of yourself, and remember how lovely it is to have you here.\n\nWith love ♡"
+};
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+// PINs are stored as fingerprints, so the digits don't appear in the page
+const hash = s => [...s].reduce((h,c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const MAIN = hash("\x31\x39\x31\x32"), PRE = hash("\x32\x34\x30\x38");
+
+function pins(box){
+  for(let i=0;i<4;i++){
+    const f=document.createElement("input");
+    f.type="text"; f.inputMode="numeric"; f.maxLength=1; f.autocomplete="off";
+    f.setAttribute("aria-label","PIN digit "+(i+1));
+    f.oninput=()=>{f.value=f.value.replace(/\D/g,""); if(f.value && f.nextElementSibling) f.nextElementSibling.focus();};
+    f.onkeydown=e=>{if(e.key==="Backspace" && !f.value && f.previousElementSibling) f.previousElementSibling.focus();};
+    f.onpaste=e=>{e.preventDefault(); const d=e.clipboardData.getData("text").replace(/\D/g,"").slice(0,4);
+      [...box.children].forEach((x,j)=>x.value=d[j]||"");};
+    box.appendChild(f);
+  }
+  return {value:()=>[...box.children].map(x=>x.value).join(""),
+          clear:()=>[...box.children].forEach(x=>x.value=""),
+          focus:()=>box.children[0].focus()};
+}
+const mainPin=pins($("mainPins")), prePin=pins($("prePins"));
+
+function wrong(box,pin,msg){
+  msg.textContent="Oopsie! Try that again, cutie ♡";
+  box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+  pin.clear(); pin.focus();
+}
+
+function burst(x,y,n=24){
+  const set=["💗","✨","🌸","⭐","🎀"];
+  for(let i=0;i<n;i++){
+    const s=document.createElement("span"); s.className="spark"; s.textContent=set[i%set.length];
+    s.style.left=x+"px"; s.style.top=y+"px";
+    s.style.setProperty("--x",(Math.random()-.5)*320+"px");
+    s.style.setProperty("--y",(Math.random()-.5)*360+"px");
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1300);
+  }
+}
+const burstAt = el => { const r=el.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2); };
+
+setInterval(()=>{
+  if(document.hidden) return;
+  const s=document.createElement("span"), set=["💗","♡","✨","⭐","🌸"];
+  s.textContent=set[Math.random()*set.length|0];
+  s.style.left=Math.random()*100+"vw"; s.style.fontSize=10+Math.random()*14+"px";
+  s.style.color="#e890b8"; s.style.animationDuration=8+Math.random()*8+"s";
+  $("sky").appendChild(s); setTimeout(()=>s.remove(),16000);
+},700);
+
+/* music: starts only after a tap */
+let ctx, timer, track, muted=false, note=0;
+const tune=[523,659,784,659,698,880,784,0,587,698,880,698,659,784,523,0];
+function playNote(){
+  const f=tune[note++%tune.length]; if(!f||muted) return;
+  const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+  o.type="sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.06,t); g.gain.exponentialRampToValueAtTime(.001,t+1.3);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+1.4);
+}
+function startMusic(){
+  $("music").classList.remove("hidden");
+  if(CONFIG.musicFile){
+    if(!track){track=new Audio(CONFIG.musicFile); track.loop=true; track.volume=.4;}
+    track.muted=muted; track.play().catch(()=>{});
+  } else {
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    ctx=ctx||new AC(); ctx.resume(); if(!timer) timer=setInterval(playNote,480);
+  }
+}
+$("music").onclick=()=>{muted=!muted; if(track) track.muted=muted; $("music").textContent=muted?"🔇 muted":"🔊 music";};
+
+/* countdown and birthday state */
+let preview=false, forceDay=false, celebrated=false;
+function tick(){
+  const now=new Date(), diff=CONFIG.birthday-now, isDay=forceDay||diff<=0;
+  const today=now.toDateString()===CONFIG.birthday.toDateString();
+  $("heroTitle").textContent = isDay ? `Happy Birthday, ${CONFIG.name}!` : `Something sweet is coming, ${CONFIG.name}`;
+  $("heroText").textContent = isDay
+    ? (forceDay||today ? "Today the whole sky is a little pinker, just for you ♡" : "A birthday wish that's yours to keep ♡")
+    : "Counting every little moment until your birthday ♡";
+  $("count").classList.toggle("hidden",isDay);
+  if(!isDay){
+    const s=Math.floor(diff/1000);
+    $("count").innerHTML=[[s/86400|0,"days"],[(s/3600|0)%24,"hours"],[(s/60|0)%60,"mins"],[s%60,"secs"]]
+      .map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join("");
+  } else if(!celebrated && !$("main").classList.contains("hidden")){
+    celebrated=true; burst(innerWidth/2,innerHeight/3,50);
+  }
+}
+setInterval(tick,1000);
+
+const watcher=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("show")),{threshold:.08});
+document.querySelectorAll("section").forEach(s=>watcher.observe(s));
+
+/* surprises */
+function build(){
+  $("candles").innerHTML=""; $("wish").textContent="";
+  for(let i=0;i<5;i++){
+    const c=document.createElement("button"); c.className="candle"; c.textContent="🕯️"; c.setAttribute("aria-label","Blow out candle");
+    c.onclick=()=>{c.classList.add("out");
+      if(document.querySelectorAll(".candle.out").length===5){$("wish").textContent="Wish sent to the stars ✨ I hope it comes true."; burstAt($("wish"));}};
+    $("candles").appendChild(c);
+  }
+}
+$("relight").onclick=build;
+
+function fill(){
+  build();
+  $("flips").innerHTML=""; CONFIG.cards.forEach(([icon,text])=>{
+    const b=document.createElement("button"); b.className="flip";
+    b.innerHTML=`<i><em>${icon}</em><em>${text}</em></i>`;
+    b.onclick=()=>b.classList.toggle("on"); $("flips").appendChild(b);
+  });
+  $("balloons").innerHTML=""; $("balloonMsg").textContent="";
+  CONFIG.wishes.forEach(w=>{
+    const b=document.createElement("button"); b.textContent="🎈"; b.setAttribute("aria-label","Pop balloon");
+    b.onclick=()=>{burstAt(b); $("balloonMsg").textContent=w; b.style.visibility="hidden";};
+    $("balloons").appendChild(b);
+  });
+}
+
+let typing;
+function resetLetter(){clearInterval(typing); $("letter").textContent=""; $("openLetter").classList.remove("hidden");}
+$("openLetter").onclick=()=>{
+  burstAt($("openLetter")); $("openLetter").classList.add("hidden");
+  const chars=[...CONFIG.letter]; let i=0;
+  typing=setInterval(()=>{ $("letter").textContent+=chars[i++]; if(i>=chars.length) clearInterval(typing); },30);
+};
+
+let taps=0;
+$("secret").onclick=()=>{
+  burstAt($("secret")); taps++;
+  $("secretMsg").textContent = taps<3 ? "ooh, try again..." : `You found the secret star! ${CONFIG.name}, you are wonderfully one of a kind 💗`;
+};
+
+/* screens */
+function enter(isPreview){
+  preview=isPreview; forceDay=false; celebrated=false; taps=0;
+  $("welcome").classList.add("hidden"); $("modal").classList.add("hidden");
+  $("main").classList.remove("hidden"); $("badge").classList.toggle("hidden",!preview);
+  $("dayToggle").textContent="See birthday view"; $("secretMsg").textContent="";
+  $("main").style.paddingTop=preview?"110px":"70px";
+  fill(); resetLetter(); tick(); scrollTo(0,0); burst(innerWidth/2,innerHeight/2,36);
+}
+let unlocking=false;
+function unlock(isPreview){
+  if(unlocking) return; unlocking=true; document.activeElement.blur(); startMusic();
+  if(isPreview){unlocking=false; enter(true); return;}
+  $("mainMsg").textContent="Yay! Opening your surprise ✨";
+  $("gift").classList.add("open"); burstAt($("gift"));
+  setTimeout(()=>{unlocking=false; enter(false);},1000);
+}
+$("mainForm").onsubmit=e=>{e.preventDefault(); hash(mainPin.value())===MAIN ? unlock(false) : wrong($("mainPins"),mainPin,$("mainMsg"));};
+$("preForm").onsubmit=e=>{e.preventDefault(); hash(prePin.value())===PRE ? unlock(true) : wrong($("prePins"),prePin,$("preMsg"));};
+const closeModal=()=>$("modal").classList.add("hidden");
+$("openPreview").onclick=()=>{prePin.clear(); $("preMsg").textContent=""; $("modal").classList.remove("hidden"); prePin.focus();};
+$("closeModal").onclick=closeModal;
+addEventListener("keydown",e=>e.key==="Escape"&&closeModal());
+$("dayToggle").onclick=()=>{forceDay=!forceDay; celebrated=false; $("dayToggle").textContent=forceDay?"See countdown view":"See birthday view"; tick(); scrollTo(0,0);};
+$("back").onclick=()=>{
+  mainPin.clear(); prePin.clear(); $("mainMsg").textContent=""; $("gift").classList.remove("open");
+  resetLetter(); $("main").classList.add("hidden"); $("badge").classList.add("hidden"); $("welcome").classList.remove("hidden"); scrollTo(0,0);
+};
+</script>
+</body>
+</html>
